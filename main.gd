@@ -71,7 +71,7 @@ func _start_hole_punching(target_ip: String, target_port: int, is_host: bool):
 	else:
 		# On attend une micro-seconde que le serveur de l'autre côté soit prêt
 		await get_tree().create_timer(0.5).timeout 
-		var err = enet_peer.create_client(target_ip, target_port, 0, 0, 0, 8999+1) # bind au port local 8999
+		var err = enet_peer.create_client(target_ip, target_port, 0, 0, 0, 8999) # bind au port local 8999
 		multiplayer.multiplayer_peer = enet_peer
 		print("Client de jeu connecté à l'autre joueur.")
 		

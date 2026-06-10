@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://do44lrml6or81" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Node2D" type="Node2D" unique_id=1143525018]
+script = ExtResource("1_ig7tw")
+
+[node name="Chat" type="Control" parent="." unique_id=1930486243]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ChatLog" type="Label" parent="Chat" unique_id=887623313]
+layout_mode = 0
+offset_right = 660.0
+offset_bottom = 641.0

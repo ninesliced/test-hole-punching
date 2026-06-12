@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://do44lrml6or81" path="res://main.gd" id="1_ig7tw"]
 
+[sub_resource type="Gradient" id="Gradient_ig7tw"]
+colors = PackedColorArray(0, 1, 1, 0, 0, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0xm2m"]
+gradient = SubResource("Gradient_ig7tw")
+
 [node name="Node2D" type="Node2D" unique_id=1143525018]
 script = ExtResource("1_ig7tw")
 
@@ -11,7 +17,89 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="TextureRect" type="TextureRect" parent="Chat" unique_id=357401673]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 4.0
+offset_right = 1155.0
+offset_bottom = 651.0
+texture = SubResource("GradientTexture1D_0xm2m")
+
 [node name="ChatLog" type="Label" parent="Chat" unique_id=887623313]
 layout_mode = 0
-offset_right = 660.0
-offset_bottom = 641.0
+offset_left = 657.0
+offset_top = 38.0
+offset_right = 1152.0
+offset_bottom = 585.0
+
+[node name="Label" type="Label" parent="Chat" unique_id=561566320]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 9.0
+offset_right = 920.0
+offset_bottom = 32.0
+text = "Chat"
+
+[node name="Text" type="TextEdit" parent="Chat" unique_id=528891520]
+layout_mode = 0
+offset_left = 668.0
+offset_top = 594.0
+offset_right = 1042.0
+offset_bottom = 631.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=529195319]
+position = Vector2(576, 325)
+
+[node name="Join" type="Control" parent="." unique_id=1846116152]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 525.0
+offset_bottom = 571.0
+
+[node name="Host" type="Control" parent="Join" unique_id=233562873]
+anchors_preset = 0
+offset_right = 375.0
+offset_bottom = 137.0
+
+[node name="Host" type="Button" parent="Join/Host" unique_id=539704593]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 38.0
+offset_right = 141.0
+offset_bottom = 80.0
+text = "Host
+"
+
+[node name="Code" type="Label" parent="Join/Host" unique_id=718179611]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 47.0
+offset_right = 295.0
+offset_bottom = 70.0
+text = "Code :"
+
+[node name="Join" type="Control" parent="Join" unique_id=1617920548]
+anchors_preset = 0
+offset_left = 7.0
+offset_top = 117.0
+offset_right = 303.0
+offset_bottom = 242.0
+
+[node name="Join" type="LineEdit" parent="Join/Join" unique_id=93497511]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 76.0
+offset_right = 225.0
+offset_bottom = 107.0
+
+[node name="Joinbtn" type="Button" parent="Join/Join" unique_id=896268868]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 110.0
+offset_right = 174.0
+offset_bottom = 141.0
+text = "JOIN"
+
+[connection signal="text_changed" from="Chat/Text" to="." method="_on_text_text_changed"]
+[connection signal="pressed" from="Join/Host/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Join/Join/Joinbtn" to="." method="_on_joinbtn_pressed"]

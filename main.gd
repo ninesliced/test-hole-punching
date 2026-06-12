@@ -1,14 +1,17 @@
 extends Node2D
 class_name HolePunch
 
-var vps_ip = "144.24.201.231"
+var vps_ip = "arkanyota.com"
 var vps_port = 9999
 var udp_peer = PacketPeerUDP.new()
 
 var connected = false
 var last_connection = 0
 @onready var chat_log: Label = $Chat/ChatLog
-
+@onready var text_log: TextEdit = $Chat/Text
+@onready var code: Label = $Join/Host/Code
+@onready var join: LineEdit = $Join/Join/Join
+@onready var joinbtn: Button = $Join/Join/Joinbtn
 
 func _ready() -> void:
 	var random_port = randi_range(8999, 9998) 
@@ -29,8 +32,18 @@ func _process(_delta):
 			return
 		var json_res = JSON.parse_string(packet_string)
 		
-		
-		
+		if json_res and json_res["type"] == "create_server":
+			var enet_peer = ENetMultiplayerPeer.new()
+			var err = enet_peer.create_server(8999, 8)
+			multiplayer.multiplayer_peer = enet_peer
+			print("Serveur de jeu initialisé sur le port ouvert.")
+			if err:
+				print("Error server: ", err)
+				add_message("Failed connecting err: %s" % [err])
+			else:
+				print("Id: ", multiplayer.get_unique_id())
+				add_message("Created server at port %s" % [8999])
+
 		if json_res and json_res["type"] == "connect":
 			var is_host = json_res["is_host"]
 			_start_hole_punching(json_res["target_ip"], json_res["target_port"], is_host)
@@ -41,6 +54,7 @@ func _process(_delta):
 			last_connection = 0
 		else:
 			last_connection += _delta
+			
 func _start_hole_punching(target_ip: String, target_port: int, is_host: bool):
 	print("Tentative de connexion vers : ", target_ip, ":", target_port)
 	
@@ -54,23 +68,15 @@ func _start_hole_punching(target_ip: String, target_port: int, is_host: bool):
 	udp_peer.close()
 	
 	# 3. On passe la main au système multijoueur de Godot sur ce MÊME port
-	var enet_peer = ENetMultiplayerPeer.new()
+	# var enet_peer = ENetMultiplayerPeer.new()
 	
 	# Décider qui est le serveur et qui est le client (par exemple via les ID)
 	# Pour l'exemple, disons que le joueur qui a l'ID le plus petit crée le serveur ENet
-	if is_host:
-		var err = enet_peer.create_server(8999, 2)
-		multiplayer.multiplayer_peer = enet_peer
-		print("Serveur de jeu initialisé sur le port ouvert.")
-		if err:
-			print("Error server: ", err)
-			add_message("Failed connecting err: %s" % [err])
-		else:
-			print("Id: ", multiplayer.get_unique_id())
-			add_message("Created server at port %s" % [8999])
-	else:
+	if not is_host:
+		var enet_peer = ENetMultiplayerPeer.new()
+
 		# On attend une micro-seconde que le serveur de l'autre côté soit prêt
-		await get_tree().create_timer(0.5).timeout 
+		# await get_tree().create_timer(0.5).timeout 
 		var err = enet_peer.create_client(target_ip, target_port, 0, 0, 0, 8999) # bind au port local 8999
 		multiplayer.multiplayer_peer = enet_peer
 		print("Client de jeu connecté à l'autre joueur.")
@@ -89,3 +95,26 @@ func _start_hole_punching(target_ip: String, target_port: int, is_host: bool):
 func add_message(message: String):
 	var remote_id = multiplayer.get_remote_sender_id()
 	chat_log.text += "%s : %s\n" % [remote_id, message]
+
+
+func _on_text_text_changed() -> void:
+	if text_log.text[-1] == "\n":
+		add_message.rpc(text_log.text.rstrip("\n"))
+		text_log.text = ""
+	
+
+
+
+func _on_joinbtn_pressed() -> void:
+	# get code
+	var code = join.text
+	if len(code) != 6:
+		add_message("[Error] Code too short")
+		
+	
+	pass
+	
+
+
+func _on_host_pressed() -> void:
+	pass # Replace with function body.
